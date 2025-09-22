@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Centralized PuppeteerSharp version used by both the application and the chromium downloader tool -->
+    <PuppeteerSharpVersion>6.0.0</PuppeteerSharpVersion>
+  </PropertyGroup>
+</Project>

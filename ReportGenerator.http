@@ -1,0 +1,76 @@
+# Note: Start the ReportGenerator application first with: dotnet run
+@baseUrl = https://localhost:8081
+# Use a real report ID - replace with actual ID after creating a report
+@reportId = 0190c4ad-d385-448e-b310-2fd69c07ff01
+
+### 1) List reports (initially empty)
+GET {{baseUrl}}/reports
+Accept: application/json
+
+### 2) Create a report (REST Client / httpie / curl examples)
+
+# @name createReport
+POST {{baseUrl}}/reports
+Content-Type: application/json
+
+{
+	"reportName": "E2E Report",
+	"template": "<html><body><h1>{{title}}</h1><img src=\"assets/images/logo.png\"/></body></html>"
+}
+
+# Manual variable extraction needed - copy GUID from response above
+
+### 3) Get report template
+# After creating, copy the returned GUID into variable 'reportId' or use REST Client response extraction
+GET {{baseUrl}}/reports/{{reportId}}
+
+### 4) Update report
+POST {{baseUrl}}/reports/{{reportId}}
+Content-Type: application/json
+
+{
+	"reportName": "E2E Report Updated",
+	"template": "<html><body><h1>{{title}}(v2)</h1><img src=\"assets/images/logo.png\"/></body></html>"
+}
+
+### 5) Generate HTML
+POST {{baseUrl}}/reports/{{reportId}}/html
+Content-Type: application/json
+
+{
+	"title": "Hello from HTTP tests"
+}
+
+### 6) Generate PDF
+POST {{baseUrl}}/reports/{{reportId}}/pdf
+Content-Type: application/application/json
+
+{
+	"title": "PDF from HTTP tests"
+}
+
+### 7) Upload asset (image)
+# Visual Studio REST Client supports file upload via @file variable; replace path below with a real file path when running
+POST {{baseUrl}}/reports/{{reportId}}/assets/images/logo.png
+Content-Type: application/octet-stream
+
+< ./logo.png
+
+# Alternative: Use httpyac file upload syntax
+# POST {{baseUrl}}/reports/{{reportId}}/assets/images/logo.png
+# Content-Type: application/octet-stream
+# @file(./logo.png)
+
+# curl example
+# curl -X POST {{baseUrl}}/reports/{{reportId}}/assets/images/logo.png -H "Content-Type: application/octet-stream" --data-binary @logo.png
+
+### 8) List assets
+GET {{baseUrl}}/reports/{{reportId}}/assets
+
+### 9) Download asset
+GET {{baseUrl}}/reports/{{reportId}}/assets/images/logo.png
+
+### Notes
+# - Run the Create request first and copy the returned GUID into 'reportId'.
+# - If you use the VS Code REST Client extension you can extract the value automatically using response handlers.
+# - If running the Container profile adjust baseUrl to match host port mapping (e.g. http://localhost:8090)
