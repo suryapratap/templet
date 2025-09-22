@@ -1,0 +1,12 @@
+bin/
+obj/
+**/fakes/
+**/chrome/
+**/assets/
+.vscode/
+*.user
+*.vs
+.vs/
+appstorage/
+context_portal/
+.claude/
